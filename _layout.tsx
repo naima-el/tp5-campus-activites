@@ -1,11 +1,13 @@
-import { Tabs } from 'expo-router';
+import { Stack } from 'expo-router';
 
-export default function TabLayout() {
+export default function RootLayout() {
   return (
-    <Tabs screenOptions={{ tabBarActiveTintColor: '#0f294a' }}>
-      <Tabs.Screen name="index" options={{ title: 'Accueil' }} />
-      <Tabs.Screen name="activites" options={{ title: 'Activités' }} />
-      <Tabs.Screen name="infos" options={{ title: 'Infos' }} />
-    </Tabs>
+    <Stack>
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen
+        name="activites/[id]"
+        options={{ title: "Détail de l'activité" }}
+      />
+    </Stack>
   );
 }
